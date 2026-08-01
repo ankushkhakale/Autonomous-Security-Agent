@@ -1,0 +1,35 @@
+name: brute_force_lateral_movement
+start: brute_force_attempt
+
+nodes:
+  brute_force_attempt:
+    mitre_tactic: "Credential Access"
+    mitre_technique: "T1110 - Brute Force"
+    evidence_required: "Repeated failed auth attempts against a single account in a short window"
+    tool: search_logs
+    confidence_weight: 0.20
+    next: auth_success
+
+  auth_success:
+    mitre_tactic: "Initial Access"
+    mitre_technique: "T1078 - Valid Accounts"
+    evidence_required: "A successful auth event for the same account, shortly after the failed cluster"
+    tool: find_failed_logins
+    confidence_weight: 0.25
+    next: privilege_escalation
+
+  privilege_escalation:
+    mitre_tactic: "Privilege Escalation"
+    mitre_technique: "T1548 - Abuse Elevation Control Mechanism"
+    evidence_required: "A sudo/elevation event on the compromised account after auth_success"
+    tool: search_logs
+    confidence_weight: 0.25
+    next: lateral_movement
+
+  lateral_movement:
+    mitre_tactic: "Lateral Movement"
+    mitre_technique: "T1021 - Remote Services"
+    evidence_required: "An outbound connection to a second host using the same compromised account"
+    tool: find_related_hosts
+    confidence_weight: 0.30
+    next: null
