@@ -14,9 +14,11 @@
   </style>
 </head>
 <body>
-  <div class="sg-container">
-    <div class="sg-section">
-      <h2 class="typo-display-xl">Typography</h2>
+  <main class="sg-container">
+    <h1 class="typo-display-xl" style="margin-bottom: var(--spacing-section);">SENTINEL Style Guide</h1>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Typography</h2>
       <div class="sg-typo-row typo-display-xl">Display XL - JetBrains Mono 34px Bold</div>
       <div class="sg-typo-row typo-heading-md">Heading MD - JetBrains Mono 15px Bold</div>
       <div class="sg-typo-row typo-body-strong">Body Strong - JetBrains Mono 14px SemiBold</div>
@@ -25,10 +27,10 @@
       <div class="sg-typo-row typo-button-md">Button MD - JetBrains Mono 14px SemiBold</div>
       <div class="sg-typo-row typo-tag-mono">Tag Mono - JetBrains Mono 12px SemiBold</div>
       <div class="sg-typo-row typo-caption-md">Caption MD - JetBrains Mono 12px Regular</div>
-    </div>
+    </section>
 
-    <div class="sg-section">
-      <h2 class="typo-display-xl">Color Palette</h2>
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Color Palette</h2>
       <div class="sg-color-grid">
         <div class="sg-color-container">
           <div class="sg-color-swatch" style="background-color: var(--color-canvas);"></div>
@@ -139,96 +141,116 @@
           <span class="typo-caption-md">On Dark (#e8ecef)</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="sg-section">
-      <h2 class="typo-display-xl">Spacing Examples</h2>
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Spacing Examples</h2>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-xxs); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-xxs); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">XXS (1px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-xs); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-xs); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">XS (4px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-sm); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-sm); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">SM (8px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-md); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-md); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">MD (12px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-lg); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-lg); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">LG (16px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-xl); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-xl); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">XL (24px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-xxl); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-xxl); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">XXL (32px)</span>
       </div>
       <div class="sg-spacing-row">
-        <div class="sg-spacing-box" style="width: var(--spacing-section); height: 20px;"></div>
+        <div class="sg-spacing-box" style="width: var(--spacing-section); height: var(--sg-spacing-box-height);"></div>
         <span class="typo-caption-md">Section (64px)</span>
       </div>
-    </div>
+    </section>
 
-    <div class="sg-section">
-      <h2 class="typo-display-xl">Confidence Bars</h2>
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Buttons</h2>
+      <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+        <button class="button-primary">Start investigation</button>
+        <button class="button-secondary">Export</button>
+        <button class="button-danger">Inject Scenario</button>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Badges</h2>
+      <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+        <span class="mitre-tag">[T1110]</span>
+        <span class="severity-badge severity-critical">[CRITICAL]</span>
+        <span class="severity-badge severity-high">[HIGH]</span>
+        <span class="severity-badge severity-medium">[MEDIUM]</span>
+        <span class="severity-badge severity-low">[LOW]</span>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Confidence Bars</h2>
       <div style="margin-bottom: var(--spacing-xl);">
         <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">0% (Gray)</div>
-        <div class="confidence-bar-container confidence-low">
+        <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
           <div class="confidence-bar-fill" style="width: 0%;"></div>
         </div>
       </div>
       
       <div style="margin-bottom: var(--spacing-xl);">
         <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">25% (Gray)</div>
-        <div class="confidence-bar-container confidence-low">
+        <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
           <div class="confidence-bar-fill" style="width: 25%;"></div>
         </div>
       </div>
 
       <div style="margin-bottom: var(--spacing-xl);">
         <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">50% (Amber)</div>
-        <div class="confidence-bar-container confidence-medium">
+        <div class="confidence-bar-container confidence-medium" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
           <div class="confidence-bar-fill" style="width: 50%;"></div>
         </div>
       </div>
       
       <div style="margin-bottom: var(--spacing-xl);">
         <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">75% (Green)</div>
-        <div class="confidence-bar-container confidence-high">
+        <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
           <div class="confidence-bar-fill" style="width: 75%;"></div>
         </div>
       </div>
 
       <div style="margin-bottom: var(--spacing-xl);">
         <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">100% (Green)</div>
-        <div class="confidence-bar-container confidence-high">
+        <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
           <div class="confidence-bar-fill" style="width: 100%;"></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="sg-section">
-      <h2 class="typo-display-xl">EvidenceNode States</h2>
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">EvidenceNode States</h2>
       
       <div class="sg-node-grid">
         <!-- Pending State -->
         <div>
           <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Pending</div>
-          <div class="evidence-node">
+          <div class="evidence-node" role="article" aria-label="Evidence Node: Initial Access">
             <div class="evidence-node-header">
               <span class="evidence-node-title">Initial Access</span>
               <span class="mitre-tag">[T1078]</span>
             </div>
             <div class="evidence-node-description">Valid Accounts - Brute Force</div>
-            <div class="confidence-bar-container confidence-low">
+            <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
               <div class="confidence-bar-fill" style="width: 0%;"></div>
             </div>
           </div>
@@ -237,13 +259,13 @@
         <!-- Evaluating State -->
         <div>
           <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Evaluating (amber glow)</div>
-          <div class="evidence-node state-evaluating confidence-medium">
+          <div class="evidence-node state-evaluating confidence-medium" role="article" aria-label="Evidence Node: Privilege Escalation">
             <div class="evidence-node-header">
               <span class="evidence-node-title">Privilege Escalation</span>
               <span class="mitre-tag">[T1548]</span>
             </div>
             <div class="evidence-node-description">Abuse Elevation Control Mechanism</div>
-            <div class="confidence-bar-container confidence-medium">
+            <div class="confidence-bar-container confidence-medium" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
               <div class="confidence-bar-fill" style="width: 50%;"></div>
             </div>
           </div>
@@ -252,13 +274,13 @@
         <!-- Confirmed State -->
         <div>
           <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Confirmed</div>
-          <div class="evidence-node">
+          <div class="evidence-node" role="article" aria-label="Evidence Node: Lateral Movement">
             <div class="evidence-node-header">
               <span class="evidence-node-title">Lateral Movement</span>
               <span class="mitre-tag">[T1021]</span>
             </div>
             <div class="evidence-node-description">An outbound connection to a second host...</div>
-            <div class="confidence-bar-container confidence-high">
+            <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
               <div class="confidence-bar-fill" style="width: 90%;"></div>
             </div>
           </div>
@@ -267,21 +289,21 @@
         <!-- Ruled Out State -->
         <div>
           <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Ruled Out</div>
-          <div class="evidence-node state-ruled-out">
+          <div class="evidence-node state-ruled-out" role="article" aria-label="Evidence Node: Defense Evasion">
             <div class="evidence-node-header">
               <span class="evidence-node-title">Defense Evasion</span>
               <span class="mitre-tag">[T1070]</span>
             </div>
             <div class="evidence-node-description">No evidence of log clearing found.</div>
-            <div class="confidence-bar-container confidence-low">
+            <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
               <div class="confidence-bar-fill" style="width: 0%;"></div>
             </div>
           </div>
         </div>
         
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
   
   <script>
     // Just a small script to animate the bars on load for the style guide
