@@ -5,7 +5,10 @@ from fastapi import FastAPI
 
 logging.basicConfig(
     level=logging.INFO,
-    format='{"time": "%(asctime)s", "level": "%(levelname)s", "message": "%(message)s"}',
+    format=(
+        '{"time": "%(asctime)s", "level": "%(levelname)s", '
+        '"message": "%(message)s"}'
+    ),
     stream=sys.stdout,
 )
 logger = logging.getLogger("redteam_agent")

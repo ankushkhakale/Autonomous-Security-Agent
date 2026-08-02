@@ -12,7 +12,8 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "gemma3:4b")
 
 async def generate_completion(prompt: str) -> str:
     """
-    Sends a prompt to the Ollama container running Gemma 3 and returns the response string.
+    Sends a prompt to the Ollama container running Gemma 3 and returns the
+    response string.
     """
     url = f"{OLLAMA_URL}/api/generate"
     payload = {"model": OLLAMA_MODEL, "prompt": prompt, "stream": False}
