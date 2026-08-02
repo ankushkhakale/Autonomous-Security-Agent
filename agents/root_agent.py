@@ -42,7 +42,8 @@ async def investigate_workflow(query: str, ctx: ToolContext) -> str:
         ctx.set_state("evidence_graph", evidence_graph)
 
         return (
-            f"Investigation finished. Stop reason: {metrics.stop_reason.value if metrics.stop_reason else 'None'}. "
+            f"Investigation finished. Stop reason: "
+            f"{metrics.stop_reason.value if metrics.stop_reason else 'None'}. "
             f"Confidence score: {metrics.confidence_score}. "
             f"Visited nodes: {metrics.visited_nodes}. "
             f"Successful decisions: {metrics.successful_decisions}. "
@@ -73,18 +74,21 @@ async def enrich_context(context_query: str, ctx: ToolContext) -> str:
 class RootAgent:
     """
     Google ADK Root Agent that orchestrates the overall investigation session.
-    It orchestrates two independent ADK sub-agents: InvestigationAgent and EnrichmentAgent.
+    It orchestrates two independent ADK sub-agents: InvestigationAgent and
+    EnrichmentAgent.
     """
 
     def __init__(self):
         self.config = LocalAgentConfig(
             tools=[investigate_workflow, enrich_context],
             system_instructions=(
-                "You are the SENTINEL Root Agent orchestrating security investigations. "
-                "1. Always start by using the `investigate_workflow` tool to perform the deterministic investigation. "
-                "2. If the investigation returns unknown decisions or a low confidence score, "
-                "use the `enrich_context` tool to retrieve supporting metadata (e.g. related hosts, IP reputation) "
-                "for the entities involved. "
+                "You are the SENTINEL Root Agent orchestrating security "
+                "investigations. "
+                "1. Always start by using the `investigate_workflow` tool to perform "
+                "the deterministic investigation. "
+                "2. If the investigation returns unknown decisions or a low confidence "
+                "score, use the `enrich_context` tool to retrieve supporting metadata "
+                "(e.g. related hosts, IP reputation) for the entities involved. "
                 "3. Finally, return the summarized enriched investigation state."
             ),
         )
@@ -108,7 +112,7 @@ class RootAgent:
                 ctx.set_state("session_id", session.session_id)
 
                 # Initiate conversation with ADK Agent
-                response = await agent.chat(query)
+                _ = await agent.chat(query)
 
                 metrics = ctx.get_state("last_metrics", None)
                 evidence_graph = ctx.get_state("evidence_graph", None)

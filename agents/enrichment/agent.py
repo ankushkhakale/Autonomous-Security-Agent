@@ -25,8 +25,10 @@ class EnrichmentAgent:
             system_instructions=(
                 "You are an Enrichment Agent. Your job is to provide additional "
                 "context, metadata, and historical lookups using your bound MCP tools. "
-                "You MUST NOT make final decisions, declare confidence scores, or advance an investigation. "
-                "Just retrieve the requested data and provide a concise factual summary."
+                "You MUST NOT make final decisions, declare confidence scores, "
+                "or advance an investigation. "
+                "Just retrieve the requested data and provide a concise "
+                "factual summary."
             ),
         )
 

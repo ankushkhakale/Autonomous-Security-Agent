@@ -34,7 +34,8 @@ class GraphRouter:
         """
         if self.state.completed or not self.state.current_node:
             raise ValueError(
-                "Cannot process decision: investigation is already completed or has no current node."
+                "Cannot process decision: investigation is already "
+                "completed or has no current node."
             )
 
         current_node_id = self.state.current_node

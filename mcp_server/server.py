@@ -10,7 +10,10 @@ from starlette.routing import Mount, Route
 
 logging.basicConfig(
     level=logging.INFO,
-    format='{"time": "%(asctime)s", "level": "%(levelname)s", "message": "%(message)s"}',
+    format=(
+        '{"time": "%(asctime)s", "level": "%(levelname)s", '
+        '"message": "%(message)s"}'
+    ),
     stream=sys.stdout,
 )
 logger = logging.getLogger("mcp_server")
@@ -23,7 +26,8 @@ async def on_list_tools(
         tools=[
             types.Tool(
                 name="search_logs",
-                description="Searches Elasticsearch logs based on query, time range, and filters.",
+                description="Searches Elasticsearch logs based on query, "
+                "time range, and filters.",
                 inputSchema={
                     "type": "object",
                     "properties": {

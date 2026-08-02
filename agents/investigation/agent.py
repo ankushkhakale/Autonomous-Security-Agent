@@ -30,9 +30,11 @@ class InvestigationAgent:
             ],
             system_instructions=(
                 "You are an Investigation Agent evaluating attack graph transitions. "
-                "Your objective is to find evidence to satisfy the given requirement using your bound MCP tools. "
+                "Your objective is to find evidence to satisfy the given "
+                "requirement using your bound MCP tools. "
                 "DO NOT ask follow-up questions. "
-                "You must respond ONLY with 'YES', 'NO', or 'UNCLEAR' on the first line, "
+                "You must respond ONLY with 'YES', 'NO', or 'UNCLEAR' "
+                "on the first line, "
                 "and one short reasoning sentence on the next line."
             ),
         )
@@ -42,10 +44,13 @@ class InvestigationAgent:
         Gathers evidence and queries the LLM for a decision.
         """
         prompt = (
-            f"Please search for evidence to satisfy this requirement: {node.evidence_required}. "
+            f"Please search for evidence to satisfy this requirement: "
+            f"{node.evidence_required}. "
             "Use your investigation_toolset to search logs. "
-            "Evaluate whether the evidence satisfies this attack graph transition. "
-            "Respond ONLY with one of the following words on the first line: YES, NO, or UNCLEAR. "
+            "Evaluate whether the evidence satisfies this attack graph "
+            "transition. "
+            "Respond ONLY with one of the following words on the first line: "
+            "YES, NO, or UNCLEAR. "
             "Then provide one short reasoning sentence on the next line."
         )
 

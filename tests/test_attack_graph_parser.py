@@ -61,14 +61,18 @@ class TestAttackGraphParser(unittest.TestCase):
         self.assertEqual(graph.nodes["privilege_escalation"].confidence_weight, 0.25)
         self.assertEqual(graph.nodes["lateral_movement"].confidence_weight, 0.30)
 
-        # Their sum should be 1.0 (handled in validation, but good to check parsed values)
+        # Their sum should be 1.0
+        # (handled in validation, but good to check parsed values)
         total_weight = sum(n.confidence_weight for n in graph.nodes.values())
         self.assertAlmostEqual(total_weight, 1.0)
 
     def test_invalid_yaml_fails(self):
         with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".yaml") as f:
             f.write(
-                "name: test\nstart: missing_node\nnodes:\n  n1:\n    mitre_tactic: A\n    mitre_technique: B\n    evidence_required: C\n    tool: D\n    confidence_weight: 1.0\n    next: null"
+                "name: test\nstart: missing_node\nnodes:\n  n1:\n"
+                "    mitre_tactic: A\n    mitre_technique: B\n"
+                "    evidence_required: C\n    tool: D\n"
+                "    confidence_weight: 1.0\n    next: null"
             )
             temp_path = f.name
 
@@ -95,7 +99,10 @@ class TestAttackGraphParser(unittest.TestCase):
     def test_invalid_weights_fails(self):
         with tempfile.NamedTemporaryFile(mode="w", delete=False, suffix=".yaml") as f:
             f.write(
-                "name: test\nstart: n1\nnodes:\n  n1:\n    mitre_tactic: A\n    mitre_technique: B\n    evidence_required: C\n    tool: D\n    confidence_weight: 0.5\n    next: null"
+                "name: test\nstart: n1\nnodes:\n  n1:\n"
+                "    mitre_tactic: A\n    mitre_technique: B\n"
+                "    evidence_required: C\n    tool: D\n"
+                "    confidence_weight: 0.5\n    next: null"
             )
             temp_path = f.name
 

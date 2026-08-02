@@ -89,7 +89,8 @@ class InvestigationController:
             if stop_reason:
                 self.engine.metrics.stop_reason = stop_reason
                 logger.info(
-                    f"Investigation stopped: {stop_reason.value}. Confidence: {self.engine.metrics.confidence_score}"
+                    f"Investigation stopped: {stop_reason.value}. "
+                    f"Confidence: {self.engine.metrics.confidence_score}"
                 )
                 break
 

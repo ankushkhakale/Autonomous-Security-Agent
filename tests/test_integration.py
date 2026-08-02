@@ -15,13 +15,15 @@ class TestEndToEndIntegration(unittest.IsolatedAsyncioTestCase):
     def test_e2e_investigate_endpoint(self, mock_agent_cls):
         """
         Integration test verifying the end-to-end execution path:
-        POST /investigate -> ADK Root Agent -> Investigation Agent -> MCP Tool -> Gemma -> Graph Router -> Confidence Engine -> Completed Investigation
+        POST /investigate -> ADK Root Agent -> Investigation Agent -> MCP Tool -> Gemma
+        -> Graph Router -> Confidence Engine -> Completed Investigation
         """
         # Mock the ADK agent context
         mock_agent_instance = AsyncMock()
         mock_agent_cls.return_value.__aenter__.return_value = mock_agent_instance
 
-        # We need to simulate the execution of the root agent and the populated ToolContext.
+        # We need to simulate the execution of the root agent and the
+        # populated ToolContext.
         # When `agent.chat` is called, the ADK framework handles tool execution.
         # We'll simulate that the tool successfully ran and populated the context.
         mock_ctx = MagicMock()
@@ -57,7 +59,8 @@ class TestEndToEndIntegration(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Nodes Visited: initial_access", response_text)
         self.assertIn("Successful Decisions: 1", response_text)
 
-        # Verify that the execution path actually went through ADK (mock_agent_cls was instantiated)
+        # Verify that the execution path actually went through ADK
+        # (mock_agent_cls was instantiated)
         mock_agent_cls.assert_called()
 
 

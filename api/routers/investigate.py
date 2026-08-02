@@ -44,13 +44,19 @@ async def investigate(request: InvestigationRequest):
 
         metrics = session.metrics
 
-        # Provide a formatted response as the 'response' field, preserving the external contract
+        # Provide a formatted response as the 'response' field
         if metrics:
+            stop_reason = (
+                metrics.stop_reason.value if metrics.stop_reason else "Unknown"
+            )
+            nodes_visited = (
+                ", ".join(metrics.visited_nodes) if metrics.visited_nodes else "None"
+            )
             response_text = (
                 f"Investigation Completed.\n"
-                f"Stop Reason: {metrics.stop_reason.value if metrics.stop_reason else 'Unknown'}\n"
+                f"Stop Reason: {stop_reason}\n"
                 f"Confidence Score: {metrics.confidence_score}\n"
-                f"Nodes Visited: {', '.join(metrics.visited_nodes) if metrics.visited_nodes else 'None'}\n"
+                f"Nodes Visited: {nodes_visited}\n"
                 f"Successful Decisions: {metrics.successful_decisions}"
             )
         else:
