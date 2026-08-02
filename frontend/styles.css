@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --color-canvas: #0a0c0e;
+  --color-canvas-elevated: #12151a;
+  --color-surface-card: #181c22;
+  --color-surface-soft: #20242b;
+  --color-ink: #e8ecef;
+  --color-ink-bright: #ffffff;
+  --color-body: #aab2bd;
+  --color-mute: #7c8494;
+  --color-faint: #4c525e;
+  --color-hairline: rgba(232, 236, 239, 0.08);
+  --color-hairline-strong: rgba(232, 236, 239, 0.16);
+  --color-accent: #4c9eff;
+  --color-accent-hover: #3a86e0;
+  --color-accent-active: #2a6bc4;
+  --color-on-accent: #0a0c0e;
+  
+  --color-confidence-low: #6b7280;
+  --color-confidence-medium: #eab308;
+  --color-confidence-high: #22c55e;
+  
+  --color-severity-critical: #ef4444;
+  --color-severity-high: #f97316;
+  --color-severity-medium: #eab308;
+  --color-severity-low: #3b82f6;
+  
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-active: #b91c1c;
+  --color-success: #22c55e;
+  --color-on-dark: #e8ecef;
+
+  /* Typography */
+  --font-family-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+  /* Spacing */
+  --spacing-xxs: 1px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-section: 64px;
+
+  /* Border Radius */
+  --rounded-none: 0px;
+  --rounded-sm: 3px;
+  --rounded-full: 9999px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-family-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Classes */
+.typo-display-xl {
+  font-family: var(--font-family-mono);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-heading-md {
+  font-family: var(--font-family-mono);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-body-md {
+  font-family: var(--font-family-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-body-strong {
+  font-family: var(--font-family-mono);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-data-mono {
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-tag-mono {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.typo-button-md {
+  font-family: var(--font-family-mono);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.typo-caption-md {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* Reusable Components */
+
+/* MITRE Tag */
+.mitre-tag {
+  background-color: var(--color-surface-card);
+  color: var(--color-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  border-radius: var(--rounded-sm);
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+/* Evidence Node */
+.evidence-node {
+  background-color: var(--color-canvas-elevated);
+  color: var(--color-ink);
+  border-radius: var(--rounded-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 300px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+
+.evidence-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.evidence-node-title {
+  color: var(--color-ink);
+}
+
+.evidence-node-description {
+  color: var(--color-body);
+}
+
+/* States */
+.evidence-node.state-evaluating.confidence-low {
+  border-color: color-mix(in srgb, var(--color-confidence-low) 40%, transparent);
+}
+.evidence-node.state-evaluating.confidence-medium {
+  border-color: color-mix(in srgb, var(--color-confidence-medium) 40%, transparent);
+}
+.evidence-node.state-evaluating.confidence-high {
+  border-color: color-mix(in srgb, var(--color-confidence-high) 40%, transparent);
+}
+
+/* Confidence Bar */
+.confidence-bar-container {
+  background-color: var(--color-surface-soft);
+  border-radius: var(--rounded-full);
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.confidence-bar-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  transition: width 0.3s ease, background-color 0.3s ease;
+  width: 0%;
+}
+
+/* Automatic color mapping based on width attribute */
+/* Note: CSS can't dynamically map width to color directly without JS, 
+   so we'll provide modifier classes for the bar states */
+.confidence-low .confidence-bar-fill {
+  background-color: var(--color-confidence-low);
+}
+.confidence-medium .confidence-bar-fill {
+  background-color: var(--color-confidence-medium);
+}
+.confidence-high .confidence-bar-fill {
+  background-color: var(--color-confidence-high);
+}
+
+/* Style Guide Layout Utilities */
+.sg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-section);
+}
+
+.sg-section {
+  margin-bottom: var(--spacing-section);
+}
+
+.sg-section h2 {
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-hairline);
+  padding-bottom: var(--spacing-sm);
+}
+
+.sg-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.sg-color-swatch {
+  height: 80px;
+  border-radius: var(--rounded-sm);
+  margin-bottom: var(--spacing-sm);
+  border: 1px solid var(--color-hairline);
+}
+
+.sg-typo-row {
+  margin-bottom: var(--spacing-lg);
+}
+
+.sg-spacing-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.sg-spacing-box {
+  background-color: var(--color-accent);
+  margin-right: var(--spacing-md);
+}
+
+.sg-node-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+}
