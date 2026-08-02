@@ -16,6 +16,16 @@
 
 ---
 
+## 📸 Dashboard Preview
+
+| Investigation Dashboard | Executive Summary |
+| :---: | :---: |
+| <img src="assets/dashboard.png" width="400" alt="Dashboard"> | <img src="assets/exec_summary.png" width="400" alt="Executive Summary"> |
+| **Log Viewer** | **AI-Generated SOC Report** |
+| <img src="assets/log_viewer.png" width="400" alt="Log Viewer"> | <img src="assets/soc_report.png" width="400" alt="SOC Report"> |
+
+---
+
 ## ✨ Key Features
 
 - **100% Local AI Execution:** Powered by Google's **Gemma 3** (via Ollama), ensuring zero data exfiltration. Your logs never leave your infrastructure.
