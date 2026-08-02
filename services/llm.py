@@ -1,6 +1,7 @@
-import os
-import httpx
 import logging
+import os
+
+import httpx
 
 logger = logging.getLogger(__name__)
 
@@ -8,17 +9,15 @@ logger = logging.getLogger(__name__)
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "gemma3:4b")
 
+
 async def generate_completion(prompt: str) -> str:
     """
-    Sends a prompt to the Ollama container running Gemma 3 and returns the response string.
+    Sends a prompt to the Ollama container running Gemma 3 and returns the
+    response string.
     """
     url = f"{OLLAMA_URL}/api/generate"
-    payload = {
-        "model": OLLAMA_MODEL,
-        "prompt": prompt,
-        "stream": False
-    }
-    
+    payload = {"model": OLLAMA_MODEL, "prompt": prompt, "stream": False}
+
     logger.info(f"Sending prompt to Ollama at {url} using model {OLLAMA_MODEL}")
     try:
         async with httpx.AsyncClient() as client:
@@ -35,6 +34,7 @@ async def generate_completion(prompt: str) -> str:
     except Exception as e:
         logger.error(f"Unexpected error calling Ollama: {e}")
         raise
+
 
 async def check_health() -> bool:
     """

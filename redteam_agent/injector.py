@@ -1,15 +1,20 @@
-from fastapi import FastAPI
 import logging
 import sys
 
+from fastapi import FastAPI
+
 logging.basicConfig(
     level=logging.INFO,
-    format='{"time": "%(asctime)s", "level": "%(levelname)s", "message": "%(message)s"}',
-    stream=sys.stdout
+    format=(
+        '{"time": "%(asctime)s", "level": "%(levelname)s", '
+        '"message": "%(message)s"}'
+    ),
+    stream=sys.stdout,
 )
 logger = logging.getLogger("redteam_agent")
 
 app = FastAPI(title="SENTINEL Redteam Agent")
+
 
 @app.get("/healthz")
 async def healthz():
