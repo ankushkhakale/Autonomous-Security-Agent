@@ -1,0 +1,27 @@
+name: insider_exfiltration
+start: unusual_data_access
+
+nodes:
+  unusual_data_access:
+    mitre_tactic: "Collection"
+    mitre_technique: "T1039 - Data from Network Shared Drive"
+    evidence_required: "User accessed a large volume of sensitive files on a shared drive out of normal hours."
+    tool: search_logs
+    confidence_weight: 0.30
+    next: data_staged
+
+  data_staged:
+    mitre_tactic: "Collection"
+    mitre_technique: "T1074 - Data Staged"
+    evidence_required: "The sensitive files were compressed into a large archive file."
+    tool: search_logs
+    confidence_weight: 0.35
+    next: data_exfiltrated
+
+  data_exfiltrated:
+    mitre_tactic: "Exfiltration"
+    mitre_technique: "T1048 - Exfiltration Over Alternative Protocol"
+    evidence_required: "A large outbound network transfer occurred to an external personal cloud storage IP."
+    tool: search_logs
+    confidence_weight: 0.35
+    next: null
