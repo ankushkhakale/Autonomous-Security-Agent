@@ -7,4 +7,6 @@ dependencies = [
     "fastapi",
     "uvicorn",
     "pydantic",
+    "httpx",
+    "PyYAML",
 ]
