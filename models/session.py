@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pydantic import BaseModel, Field
 from typing import Optional
 from models.metrics import InvestigationMetrics
+from models.evidence_graph import EvidenceGraph
 
 class InvestigationStatus(str, Enum):
     STARTED = "STARTED"
@@ -18,4 +19,4 @@ class InvestigationSession(BaseModel):
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     completed_at: Optional[datetime] = None
     metrics: Optional[InvestigationMetrics] = None
-    evidence_graph_reference: Optional[str] = None
+    evidence_graph: Optional[EvidenceGraph] = None

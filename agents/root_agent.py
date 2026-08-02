@@ -27,15 +27,17 @@ async def investigate_workflow(query: str, ctx: ToolContext) -> str:
         ctx: The injected tool context.
     """
     try:
+        session_id = ctx.get_state("session_id", "default_session")
         graph = load_attack_graph(DEFAULT_GRAPH_PATH)
         inv_agent = InvestigationAgent()
-        controller = InvestigationController(graph, inv_agent)
+        controller = InvestigationController(graph, inv_agent, session_id=session_id)
         
         # Execute deterministic graph walk
-        metrics = await controller.run()
+        metrics, evidence_graph = await controller.run()
         
-        # Persist metrics in context state so the RootAgent can retrieve it later
+        # Persist metrics and evidence graph in context state
         ctx.set_state("last_metrics", metrics)
+        ctx.set_state("evidence_graph", evidence_graph)
         
         return (
             f"Investigation finished. Stop reason: {metrics.stop_reason.value if metrics.stop_reason else 'None'}. "
@@ -96,17 +98,20 @@ class RootAgent:
             # The ADK Agent orchestrates the tools
             async with Agent(self.config) as agent:
                 ctx = agent.context.tool_context
+                ctx.set_state("session_id", session.session_id)
                 
                 # Initiate conversation with ADK Agent
                 response = await agent.chat(query)
                 
-                metrics: InvestigationMetrics = ctx.get_state("last_metrics", None)
-                error: str = ctx.get_state("investigation_error", None)
+                metrics = ctx.get_state("last_metrics", None)
+                evidence_graph = ctx.get_state("evidence_graph", None)
+                error = ctx.get_state("investigation_error", None)
                 
                 if error:
                     session.status = InvestigationStatus.FAILED
                 else:
                     session.metrics = metrics
+                    session.evidence_graph = evidence_graph
                     session.status = InvestigationStatus.COMPLETED
                     
         except Exception as e:

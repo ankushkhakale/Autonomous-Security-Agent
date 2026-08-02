@@ -5,6 +5,7 @@ from models.metrics import InvestigationMetrics, StopReason
 from models.investigation import InvestigationDecision
 from agents.attack_graph.graph_router import GraphRouter, GraphExecutor
 from agents.investigation.agent import InvestigationAgent
+from models.evidence_graph import EvidenceGraph, EvidenceNode
 
 logger = logging.getLogger(__name__)
 
@@ -16,8 +17,6 @@ class ConfidenceEngine:
         self.metrics = InvestigationMetrics()
         
     def record_decision(self, node: AttackNode, decision: InvestigationDecision):
-        # We assume node ids are tracked by router; here we track tactics/techniques if needed, 
-        # or just count them. Let's record the node ID in visited_nodes in controller or here.
         if decision == InvestigationDecision.YES:
             self.metrics.confidence_score += node.confidence_weight
             self.metrics.successful_decisions += 1
@@ -39,7 +38,8 @@ class InvestigationController:
     def __init__(
         self, 
         graph: AttackGraph, 
-        agent: InvestigationAgent, 
+        agent: InvestigationAgent,
+        session_id: str = "default_session",
         confidence_threshold: float = 0.75, 
         max_tool_calls: int = 12,
         max_unknown_decisions: int = 3
@@ -49,6 +49,9 @@ class InvestigationController:
         self.router = GraphRouter(graph)
         self.executor = GraphExecutor(self.router)
         self.engine = ConfidenceEngine()
+        
+        self.session_id = session_id
+        self.evidence_graph = EvidenceGraph(session_id=session_id)
         
         self.confidence_threshold = confidence_threshold
         self.max_tool_calls = max_tool_calls
@@ -69,10 +72,13 @@ class InvestigationController:
             
         return None
 
-    async def run(self) -> InvestigationMetrics:
+    async def run(self) -> tuple[InvestigationMetrics, EvidenceGraph]:
         """
         Executes the investigation until a stop condition is met.
+        Returns the metrics and the accumulated evidence graph.
         """
+        last_evidence_node_id = None
+        
         while True:
             # Check stop conditions before executing the next step
             stop_reason = self.check_stop_conditions()
@@ -105,9 +111,25 @@ class InvestigationController:
                 
             self.engine.record_decision(current_node, judgment.decision)
             
+            # Record Evidence Node
+            confidence_contrib = current_node.confidence_weight if judgment.decision == InvestigationDecision.YES else 0.0
+            evidence_node = EvidenceNode(
+                attack_node_id=current_node_id or "unknown",
+                attack_node=current_node,
+                evidence_summary=judgment.reasoning,
+                decision=judgment.decision,
+                confidence_contribution=confidence_contrib
+            )
+            self.evidence_graph.add_node(evidence_node)
+            
+            # Connect Edge
+            if last_evidence_node_id:
+                self.evidence_graph.add_edge(last_evidence_node_id, evidence_node.node_id)
+            last_evidence_node_id = evidence_node.node_id
+            
             # Integrate with the synchronous GraphExecutor
-            # We temporarily set the decision provider to return the judgment we just acquired
             self.executor.decision_provider = lambda n: judgment.decision.value
             self.executor.step()
             
-        return self.engine.metrics
+        return self.engine.metrics, self.evidence_graph
+
