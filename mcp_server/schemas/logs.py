@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -10,6 +10,9 @@ class TimeRange(BaseModel):
 
 
 class LogEvent(BaseModel):
+    """Flexible log event — accepts any extra fields via model_config extra='allow'."""
+    model_config = {"extra": "allow"}
+
     timestamp: datetime
     event_type: str
     action: str
@@ -17,7 +20,14 @@ class LogEvent(BaseModel):
     src_ip: Optional[str] = None
     dest_ip: Optional[str] = None
     port: Optional[int] = None
+    dest_port: Optional[int] = None
     command: Optional[str] = None
+    command_line: Optional[str] = None
+    file_path: Optional[str] = None
+    bytes_read: Optional[int] = None
+    bytes_sent: Optional[int] = None
+    process_name: Optional[str] = None
+    protocol: Optional[str] = None
 
 
 class SearchLogsOutput(BaseModel):

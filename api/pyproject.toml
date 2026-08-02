@@ -9,4 +9,7 @@ dependencies = [
     "pydantic",
     "httpx",
     "PyYAML",
+    "google-antigravity",
+    "google-genai",
+    "mcp",
 ]

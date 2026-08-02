@@ -53,15 +53,21 @@ services:
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx512m
+      - bootstrap.memory_lock=false
     volumes:
       - es_data:/usr/share/elasticsearch/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9200"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      interval: 15s
+      timeout: 10s
+      retries: 10
     networks:
       - sentinel_net
+    deploy:
+      resources:
+        limits:
+          memory: 800m
   redteam_agent:
     build:
       context: .
@@ -102,6 +108,21 @@ services:
     environment:
       - OLLAMA_HOST=http://ollama:11434
     command: sh -c "ollama pull $${OLLAMA_MODEL:-gemma3:4b}"
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    ports:
+      - "4000:4000"
+    environment:
+      - LITELLM_LOG=INFO
+    command: >
+      --model ollama/gemma2:2b 
+      --api_base http://ollama:11434 
+      --drop_params
+    networks:
+      - sentinel_net
+    depends_on:
+      - ollama
 
 networks:
   sentinel_net:

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENTINEL Design System - Style Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Inline styles specifically for the style guide layout, not the design system itself */
+    .sg-color-container {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <main class="sg-container">
+    <h1 class="typo-display-xl" style="margin-bottom: var(--spacing-section);">SENTINEL Style Guide</h1>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Typography</h2>
+      <div class="sg-typo-row typo-display-xl">Display XL - JetBrains Mono 34px Bold</div>
+      <div class="sg-typo-row typo-heading-md">Heading MD - JetBrains Mono 15px Bold</div>
+      <div class="sg-typo-row typo-body-strong">Body Strong - JetBrains Mono 14px SemiBold</div>
+      <div class="sg-typo-row typo-body-md">Body MD - JetBrains Mono 14px Regular</div>
+      <div class="sg-typo-row typo-data-mono">Data Mono - JetBrains Mono 13px Regular</div>
+      <div class="sg-typo-row typo-button-md">Button MD - JetBrains Mono 14px SemiBold</div>
+      <div class="sg-typo-row typo-tag-mono">Tag Mono - JetBrains Mono 12px SemiBold</div>
+      <div class="sg-typo-row typo-caption-md">Caption MD - JetBrains Mono 12px Regular</div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Color Palette</h2>
+      <div class="sg-color-grid">
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-canvas);"></div>
+          <span class="typo-caption-md">Canvas (#0a0c0e)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-canvas-elevated);"></div>
+          <span class="typo-caption-md">Canvas Elevated (#12151a)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-surface-card);"></div>
+          <span class="typo-caption-md">Surface Card (#181c22)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-surface-soft);"></div>
+          <span class="typo-caption-md">Surface Soft (#20242b)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-ink);"></div>
+          <span class="typo-caption-md">Ink (#e8ecef)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-ink-bright);"></div>
+          <span class="typo-caption-md">Ink Bright (#ffffff)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-body);"></div>
+          <span class="typo-caption-md">Body (#aab2bd)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-mute);"></div>
+          <span class="typo-caption-md">Mute (#7c8494)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-faint);"></div>
+          <span class="typo-caption-md">Faint (#4c525e)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-hairline);"></div>
+          <span class="typo-caption-md">Hairline (rgba)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-hairline-strong);"></div>
+          <span class="typo-caption-md">Hairline Strong (rgba)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-accent);"></div>
+          <span class="typo-caption-md">Accent (#4c9eff)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-accent-hover);"></div>
+          <span class="typo-caption-md">Accent Hover (#3a86e0)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-accent-active);"></div>
+          <span class="typo-caption-md">Accent Active (#2a6bc4)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-on-accent);"></div>
+          <span class="typo-caption-md">On Accent (#0a0c0e)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-confidence-low);"></div>
+          <span class="typo-caption-md">Confidence Low (#6b7280)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-confidence-medium);"></div>
+          <span class="typo-caption-md">Confidence Medium (#eab308)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-confidence-high);"></div>
+          <span class="typo-caption-md">Confidence High (#22c55e)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-severity-critical);"></div>
+          <span class="typo-caption-md">Severity Critical (#ef4444)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-severity-high);"></div>
+          <span class="typo-caption-md">Severity High (#f97316)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-severity-medium);"></div>
+          <span class="typo-caption-md">Severity Medium (#eab308)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-severity-low);"></div>
+          <span class="typo-caption-md">Severity Low (#3b82f6)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-danger);"></div>
+          <span class="typo-caption-md">Danger (#ef4444)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-danger-hover);"></div>
+          <span class="typo-caption-md">Danger Hover (#dc2626)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-danger-active);"></div>
+          <span class="typo-caption-md">Danger Active (#b91c1c)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-success);"></div>
+          <span class="typo-caption-md">Success (#22c55e)</span>
+        </div>
+        <div class="sg-color-container">
+          <div class="sg-color-swatch" style="background-color: var(--color-on-dark);"></div>
+          <span class="typo-caption-md">On Dark (#e8ecef)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Spacing Examples</h2>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-xxs); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">XXS (1px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-xs); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">XS (4px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-sm); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">SM (8px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-md); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">MD (12px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-lg); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">LG (16px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-xl); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">XL (24px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-xxl); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">XXL (32px)</span>
+      </div>
+      <div class="sg-spacing-row">
+        <div class="sg-spacing-box" style="width: var(--spacing-section); height: var(--sg-spacing-box-height);"></div>
+        <span class="typo-caption-md">Section (64px)</span>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Buttons</h2>
+      <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+        <button class="button-primary">Start investigation</button>
+        <button class="button-secondary">Export</button>
+        <button class="button-danger">Inject Scenario</button>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Badges</h2>
+      <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+        <span class="mitre-tag">[T1110]</span>
+        <span class="severity-badge severity-critical">[CRITICAL]</span>
+        <span class="severity-badge severity-high">[HIGH]</span>
+        <span class="severity-badge severity-medium">[MEDIUM]</span>
+        <span class="severity-badge severity-low">[LOW]</span>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">Confidence Bars</h2>
+      <div style="margin-bottom: var(--spacing-xl);">
+        <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">0% (Gray)</div>
+        <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="confidence-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: var(--spacing-xl);">
+        <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">25% (Gray)</div>
+        <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+          <div class="confidence-bar-fill" style="width: 25%;"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: var(--spacing-xl);">
+        <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">50% (Amber)</div>
+        <div class="confidence-bar-container confidence-medium" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+          <div class="confidence-bar-fill" style="width: 50%;"></div>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: var(--spacing-xl);">
+        <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">75% (Green)</div>
+        <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+          <div class="confidence-bar-fill" style="width: 75%;"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: var(--spacing-xl);">
+        <div class="typo-body-strong" style="margin-bottom: var(--spacing-sm);">100% (Green)</div>
+        <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+          <div class="confidence-bar-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2 class="typo-heading-md" style="margin-bottom: var(--spacing-xl); border-bottom: var(--border-width-sm) solid var(--color-hairline); padding-bottom: var(--spacing-sm);">EvidenceNode States</h2>
+      
+      <div class="sg-node-grid">
+        <!-- Pending State -->
+        <div>
+          <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Pending</div>
+          <div class="evidence-node" role="article" aria-label="Evidence Node: Initial Access">
+            <div class="evidence-node-header">
+              <span class="evidence-node-title">Initial Access</span>
+              <span class="mitre-tag">[T1078]</span>
+            </div>
+            <div class="evidence-node-description">Valid Accounts - Brute Force</div>
+            <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="confidence-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evaluating State -->
+        <div>
+          <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Evaluating (amber glow)</div>
+          <div class="evidence-node state-evaluating confidence-medium" role="article" aria-label="Evidence Node: Privilege Escalation">
+            <div class="evidence-node-header">
+              <span class="evidence-node-title">Privilege Escalation</span>
+              <span class="mitre-tag">[T1548]</span>
+            </div>
+            <div class="evidence-node-description">Abuse Elevation Control Mechanism</div>
+            <div class="confidence-bar-container confidence-medium" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="confidence-bar-fill" style="width: 50%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmed State -->
+        <div>
+          <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Confirmed</div>
+          <div class="evidence-node" role="article" aria-label="Evidence Node: Lateral Movement">
+            <div class="evidence-node-header">
+              <span class="evidence-node-title">Lateral Movement</span>
+              <span class="mitre-tag">[T1021]</span>
+            </div>
+            <div class="evidence-node-description">An outbound connection to a second host...</div>
+            <div class="confidence-bar-container confidence-high" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="confidence-bar-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ruled Out State -->
+        <div>
+          <div class="typo-heading-md" style="margin-bottom: var(--spacing-md);">Ruled Out</div>
+          <div class="evidence-node state-ruled-out" role="article" aria-label="Evidence Node: Defense Evasion">
+            <div class="evidence-node-header">
+              <span class="evidence-node-title">Defense Evasion</span>
+              <span class="mitre-tag">[T1070]</span>
+            </div>
+            <div class="evidence-node-description">No evidence of log clearing found.</div>
+            <div class="confidence-bar-container confidence-low" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="confidence-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+  
+  <script>
+    // Just a small script to animate the bars on load for the style guide
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        document.querySelectorAll('.confidence-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = w;
+          }, 100);
+        });
+      }, 500);
+    });
+  </script>
+</body>
+</html>

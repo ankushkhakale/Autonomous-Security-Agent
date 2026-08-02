@@ -119,3 +119,26 @@ app = FastAPI(
 async def healthz():
     logger.info("Health check endpoint called on MCP server")
     return {"status": "ok"}
+
+
+# ── REST shortcut for agents ─────────────────────────────────────────────────
+# The SSE transport works but is fragile under concurrent use from asyncio tasks.
+# This simple POST endpoint lets agents call search_logs directly over HTTP.
+
+from pydantic import BaseModel
+from typing import Optional
+
+class SearchLogsRequest(BaseModel):
+    query: str
+    time_range: Optional[dict] = None
+    filters: Optional[dict] = None
+
+@app.post("/tools/search_logs")
+async def rest_search_logs(request: SearchLogsRequest):
+    from mcp_server.tools.search_logs import search_logs_impl
+    result = await search_logs_impl(
+        query=request.query,
+        time_range=request.time_range,
+        filters=request.filters,
+    )
+    return {"text": result.model_dump_json()}

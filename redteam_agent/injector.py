@@ -20,3 +20,21 @@ app = FastAPI(title="SENTINEL Redteam Agent")
 async def healthz():
     logger.info("Health check endpoint called on redteam agent")
     return {"status": "ok"}
+
+from fastapi import BackgroundTasks
+import redteam_agent.scenarios.insider_exfiltration as insider_scenario
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.post("/trigger/{scenario}")
+async def trigger_scenario(scenario: str, background_tasks: BackgroundTasks):
+    if scenario == "insider":
+        background_tasks.add_task(insider_scenario.inject)
+        return {"status": "injecting insider scenario"}
+    return {"error": "unknown scenario"}

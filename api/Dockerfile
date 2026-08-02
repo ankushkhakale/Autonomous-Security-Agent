@@ -12,8 +12,8 @@ RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 # Copy pyproject.toml
 COPY api/pyproject.toml ./
 
-# Install dependencies (using pip for simplicity)
-RUN pip install --no-cache-dir fastapi uvicorn pydantic httpx
+# Install dependencies
+RUN pip install --no-cache-dir fastapi uvicorn pydantic httpx google-antigravity google-genai mcp elasticsearch PyYAML
 
 # Copy the API code and shared libraries
 COPY api/ ./api/

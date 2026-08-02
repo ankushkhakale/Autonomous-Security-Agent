@@ -16,6 +16,10 @@ class InvestigationStatus(str, Enum):
     FAILED = "FAILED"
 
 
+class SessionReports(BaseModel):
+    soc_report: Optional[str] = None
+    executive_summary: Optional[str] = None
+
 class InvestigationSession(BaseModel):
     session_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     query: str
@@ -24,3 +28,4 @@ class InvestigationSession(BaseModel):
     completed_at: Optional[datetime] = None
     metrics: Optional[InvestigationMetrics] = None
     evidence_graph: Optional[EvidenceGraph] = None
+    reports: SessionReports = Field(default_factory=SessionReports)

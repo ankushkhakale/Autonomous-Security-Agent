@@ -132,6 +132,7 @@ class InvestigationController:
                 attack_node=current_node,
                 evidence_summary=judgment.reasoning,
                 decision=judgment.decision,
+                decision_reasoning=judgment.reasoning,
                 confidence_contribution=confidence_contrib,
             )
             self.evidence_graph.add_node(evidence_node)

@@ -20,6 +20,14 @@ logger = logging.getLogger("api")
 
 app = FastAPI(title="SENTINEL API")
 
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(investigate.router)
 
 

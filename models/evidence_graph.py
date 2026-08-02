@@ -14,6 +14,7 @@ class EvidenceNode(BaseModel):
     attack_node: AttackNode
     evidence_summary: str
     decision: InvestigationDecision
+    decision_reasoning: str = ""
     confidence_contribution: float
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

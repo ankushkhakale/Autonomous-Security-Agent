@@ -1,47 +1,52 @@
+"""
+Enrichment Agent — supplements investigation with contextual log data.
+Uses direct httpx calls to MCP instead of the SSE client.
+"""
 import logging
 import os
 
-from google.antigravity import Agent, LocalAgentConfig
+import httpx
+
+from services.llm import generate_completion
 
 logger = logging.getLogger(__name__)
 
-MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://localhost:8100")
-if not MCP_SERVER_URL.endswith("/sse"):
-    MCP_SERVER_URL = f"{MCP_SERVER_URL}/sse"
+MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://mcp_server:8100")
 
 
 class EnrichmentAgent:
-    """
-    Agent responsible for performing supporting lookups.
-    It never advances the attack graph or decides YES/NO.
-    Implemented as a real Google ADK sub-agent with its own MCP toolset.
-    """
-
-    def __init__(self):
-        self.config = LocalAgentConfig(
-            mcp_servers=[
-                {"name": "enrichment_toolset", "url": MCP_SERVER_URL, "type": "http"}
-            ],
-            system_instructions=(
-                "You are an Enrichment Agent. Your job is to provide additional "
-                "context, metadata, and historical lookups using your bound MCP tools. "
-                "You MUST NOT make final decisions, declare confidence scores, "
-                "or advance an investigation. "
-                "Just retrieve the requested data and provide a concise "
-                "factual summary."
-            ),
-        )
+    """Gathers supporting context. Never advances the graph or declares confidence."""
 
     async def enrich(self, context_query: str) -> str:
-        """
-        Gathers supporting evidence/metadata and returns a summarized enrichment string.
-        """
+        evidence = "No logs retrieved."
         try:
-            async with Agent(self.config) as agent:
-                response = await agent.chat(
-                    f"Please enrich this context: {context_query}"
+            async with httpx.AsyncClient() as client:
+                resp = await client.post(
+                    f"{MCP_SERVER_URL}/tools/search_logs",
+                    json={"query": context_query},
+                    timeout=15.0,
                 )
-                return await response.text()
+                if resp.status_code == 200:
+                    data = resp.json()
+                    if isinstance(data, list) and data:
+                        evidence = str(data[0].get("text", data[0]))
+                    elif isinstance(data, dict):
+                        evidence = data.get("text", str(data))
+                    else:
+                        evidence = str(data)
         except Exception as e:
-            logger.error(f"EnrichmentAgent failed during enrichment: {e}")
-            return "Failed to fetch enrichment data."
+            logger.warning(f"MCP enrichment call failed: {e}")
+
+        prompt = (
+            f"You are an Enrichment Agent providing additional security context.\n"
+            f"Context query: {context_query}\n\n"
+            f"Retrieved logs:\n{evidence}\n\n"
+            f"Provide a concise factual summary of the retrieved evidence. "
+            f"Do NOT make final decisions or declare confidence scores."
+        )
+
+        try:
+            return await generate_completion(prompt, max_tokens=200)
+        except Exception as e:
+            logger.error(f"Enrichment LLM call failed: {e}")
+            return "Enrichment unavailable."
