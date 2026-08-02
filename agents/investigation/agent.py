@@ -1,11 +1,9 @@
 import os
 import json
 import logging
-from mcp.client.sse import sse_client
-from mcp.client.session import ClientSession
+from google.antigravity import Agent, LocalAgentConfig
 from models.attack_graph import AttackNode
 from models.investigation import InvestigationJudgment, InvestigationDecision, InvestigationEvidence
-from services.llm import generate_completion
 
 logger = logging.getLogger(__name__)
 
@@ -17,51 +15,50 @@ class InvestigationAgent:
     """
     Agent responsible for gathering evidence via MCP and asking Gemma
     to evaluate whether the evidence satisfies an attack graph edge.
+    Implemented as a real Google ADK sub-agent.
     """
+    def __init__(self):
+        self.config = LocalAgentConfig(
+            mcp_servers=[{
+                "name": "investigation_toolset",
+                "url": MCP_SERVER_URL,
+                "type": "http"
+            }],
+            system_instructions=(
+                "You are an Investigation Agent evaluating attack graph transitions. "
+                "Your objective is to find evidence to satisfy the given requirement using your bound MCP tools. "
+                "DO NOT ask follow-up questions. "
+                "You must respond ONLY with 'YES', 'NO', or 'UNCLEAR' on the first line, "
+                "and one short reasoning sentence on the next line."
+            )
+        )
     
     async def evaluate_node(self, node: AttackNode) -> InvestigationJudgment:
         """
         Gathers evidence and queries the LLM for a decision.
         """
-        evidence = await self._gather_evidence(node)
-        return await self._ask_gemma(node, evidence)
-        
-    async def _gather_evidence(self, node: AttackNode) -> InvestigationEvidence:
-        query = node.evidence_required
-        results_str = "[]"
-        
-        try:
-            logger.info(f"Gathering evidence for query: {query}")
-            async with sse_client(MCP_SERVER_URL) as (read_stream, write_stream):
-                async with ClientSession(read_stream, write_stream) as session:
-                    await session.initialize()
-                    result = await session.call_tool("search_logs", {"query": query})
-                    if result.content:
-                        results_str = result.content[0].text
-        except Exception as e:
-            logger.error(f"Failed to gather evidence via MCP: {e}")
-            # Do not crash; return empty evidence
-            
-        return InvestigationEvidence(query=query, results=results_str)
-        
-    async def _ask_gemma(self, node: AttackNode, evidence: InvestigationEvidence) -> InvestigationJudgment:
         prompt = (
-            f"EVIDENCE:\n{evidence.results}\n\n"
-            f"REQUIREMENT:\n{node.evidence_required}\n\n"
-            "Does this evidence satisfy this attack graph transition?\n"
-            "Respond ONLY with one of the following words on the first line:\n"
-            "YES\n"
-            "NO\n"
-            "UNCLEAR\n"
-            "plus one short reasoning sentence on the next line."
+            f"Please search for evidence to satisfy this requirement: {node.evidence_required}. "
+            "Use your investigation_toolset to search logs. "
+            "Evaluate whether the evidence satisfies this attack graph transition. "
+            "Respond ONLY with one of the following words on the first line: YES, NO, or UNCLEAR. "
+            "Then provide one short reasoning sentence on the next line."
         )
         
         try:
-            raw_response = await generate_completion(prompt)
-            return self._parse_llm_response(raw_response)
+            async with Agent(self.config) as agent:
+                response = await agent.chat(prompt)
+                response_text = await response.text()
+                
+            # Parse the LLM response
+            return self._parse_llm_response(response_text)
+            
         except Exception as e:
-            logger.error(f"Failed to get or parse Gemma response: {e}")
-            return InvestigationJudgment(decision=InvestigationDecision.UNCLEAR, reasoning="LLM or validation failure.")
+            logger.error(f"InvestigationAgent failed during evaluation: {e}")
+            return InvestigationJudgment(
+                decision=InvestigationDecision.UNCLEAR, 
+                reasoning="LLM or validation failure."
+            )
             
     def _parse_llm_response(self, response: str) -> InvestigationJudgment:
         lines = [line.strip() for line in response.strip().split("\n") if line.strip()]

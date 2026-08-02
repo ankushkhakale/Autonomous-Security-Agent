@@ -9,6 +9,7 @@ from models.metrics import InvestigationMetrics, StopReason
 from agents.attack_graph.parser import load_attack_graph
 from agents.investigation.agent import InvestigationAgent
 from agents.investigation.controller import InvestigationController
+from agents.enrichment.agent import EnrichmentAgent
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +18,7 @@ DEFAULT_GRAPH_PATH = os.path.join(
     "attack_graph", "graphs", "brute_force_lateral_movement.yaml"
 )
 
-async def start_investigation_workflow(query: str, ctx: ToolContext) -> str:
+async def investigate_workflow(query: str, ctx: ToolContext) -> str:
     """
     Executes a deterministic security investigation against the provided query/alert.
     
@@ -40,29 +41,44 @@ async def start_investigation_workflow(query: str, ctx: ToolContext) -> str:
             f"Investigation finished. Stop reason: {metrics.stop_reason.value if metrics.stop_reason else 'None'}. "
             f"Confidence score: {metrics.confidence_score}. "
             f"Visited nodes: {metrics.visited_nodes}. "
-            f"Successful decisions: {metrics.successful_decisions}."
+            f"Successful decisions: {metrics.successful_decisions}. "
+            f"Unknown decisions: {metrics.unknown_decisions}."
         )
     except Exception as e:
         logger.error(f"Investigation failed during tool execution: {e}")
         ctx.set_state("investigation_error", str(e))
         return f"Investigation failed with error: {str(e)}"
 
+async def enrich_context(context_query: str, ctx: ToolContext) -> str:
+    """
+    Retrieves supporting context and historical metadata for an investigation.
+    
+    Args:
+        context_query: The context or entity to enrich.
+        ctx: The injected tool context.
+    """
+    try:
+        enrichment_agent = EnrichmentAgent()
+        return await enrichment_agent.enrich(context_query)
+    except Exception as e:
+        logger.error(f"Enrichment failed during tool execution: {e}")
+        return f"Enrichment failed with error: {str(e)}"
 
 class RootAgent:
     """
     Google ADK Root Agent that orchestrates the overall investigation session.
-    It converses with the user and dynamically calls the investigation tool.
+    It orchestrates two independent ADK sub-agents: InvestigationAgent and EnrichmentAgent.
     """
     def __init__(self):
-        # The ADK Agent is configured with the tool required to run the deterministic M2 logic.
         self.config = LocalAgentConfig(
-            tools=[start_investigation_workflow],
+            tools=[investigate_workflow, enrich_context],
             system_instructions=(
-                "You are the SENTINEL Root Agent. "
-                "Your job is to orchestrate security investigations. "
-                "Whenever a user asks you to investigate an alert, you MUST use the "
-                "start_investigation_workflow tool to perform the investigation, then report "
-                "the results back to the user clearly."
+                "You are the SENTINEL Root Agent orchestrating security investigations. "
+                "1. Always start by using the `investigate_workflow` tool to perform the deterministic investigation. "
+                "2. If the investigation returns unknown decisions or a low confidence score, "
+                "use the `enrich_context` tool to retrieve supporting metadata (e.g. related hosts, IP reputation) "
+                "for the entities involved. "
+                "3. Finally, return the summarized enriched investigation state."
             )
         )
         
@@ -77,15 +93,13 @@ class RootAgent:
         try:
             logger.info(f"ADK Root Agent session {session.session_id} received query: {query}")
             
-            # The ADK Agent actually processes the query, decides to call the tool, and formulates a response.
+            # The ADK Agent orchestrates the tools
             async with Agent(self.config) as agent:
-                # Retrieve the tool context to share state with tools
                 ctx = agent.context.tool_context
                 
                 # Initiate conversation with ADK Agent
                 response = await agent.chat(query)
                 
-                # ADK execution is done. Try to fetch metrics saved by the tool.
                 metrics: InvestigationMetrics = ctx.get_state("last_metrics", None)
                 error: str = ctx.get_state("investigation_error", None)
                 

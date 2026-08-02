@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, AsyncMock, MagicMock
 from models.session import InvestigationStatus, InvestigationSession
-from agents.root_agent import RootAgent, start_investigation_workflow
+from agents.root_agent import RootAgent, investigate_workflow
 from models.metrics import StopReason, InvestigationMetrics
 from google.antigravity import ToolContext
 
@@ -71,7 +71,7 @@ class TestRootAgent(unittest.IsolatedAsyncioTestCase):
         
         mock_ctx = MagicMock()
         
-        result_string = await start_investigation_workflow("alert!", mock_ctx)
+        result_string = await investigate_workflow("alert!", mock_ctx)
         
         self.assertIn("GRAPH_COMPLETE", result_string)
         mock_ctx.set_state.assert_called_with("last_metrics", dummy_metrics)
