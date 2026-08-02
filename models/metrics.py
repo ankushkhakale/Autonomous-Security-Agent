@@ -1,6 +1,8 @@
 from enum import Enum
-from pydantic import BaseModel, Field
 from typing import List, Optional
+
+from pydantic import BaseModel, Field
+
 
 class StopReason(str, Enum):
     CONFIDENCE_REACHED = "CONFIDENCE_REACHED"
@@ -8,6 +10,7 @@ class StopReason(str, Enum):
     TOOL_BUDGET_EXCEEDED = "TOOL_BUDGET_EXCEEDED"
     TOO_MANY_UNKNOWNS = "TOO_MANY_UNKNOWNS"
     INVESTIGATION_FAILED = "INVESTIGATION_FAILED"
+
 
 class InvestigationMetrics(BaseModel):
     confidence_score: float = 0.0

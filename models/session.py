@@ -1,16 +1,20 @@
 import uuid
-from enum import Enum
 from datetime import datetime, timezone
-from pydantic import BaseModel, Field
+from enum import Enum
 from typing import Optional
-from models.metrics import InvestigationMetrics
+
+from pydantic import BaseModel, Field
+
 from models.evidence_graph import EvidenceGraph
+from models.metrics import InvestigationMetrics
+
 
 class InvestigationStatus(str, Enum):
     STARTED = "STARTED"
     RUNNING = "RUNNING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
+
 
 class InvestigationSession(BaseModel):
     session_id: str = Field(default_factory=lambda: str(uuid.uuid4()))

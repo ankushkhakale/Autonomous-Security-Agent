@@ -1,7 +1,8 @@
-from fastapi import FastAPI
 import logging
-import sys
 import os
+import sys
+
+from fastapi import FastAPI
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from services.llm import check_health
@@ -10,14 +11,16 @@ from services.llm import check_health
 logging.basicConfig(
     level=logging.INFO,
     format='{"time": "%(asctime)s", "level": "%(levelname)s", "message": "%(message)s"}',
-    stream=sys.stdout
+    stream=sys.stdout,
 )
 logger = logging.getLogger("api")
 
 app = FastAPI(title="SENTINEL API")
 
 from api.routers import investigate
+
 app.include_router(investigate.router)
+
 
 @app.get("/healthz")
 async def healthz():

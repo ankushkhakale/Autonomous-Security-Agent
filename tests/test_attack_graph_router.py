@@ -1,6 +1,11 @@
 import unittest
-from agents.attack_graph.graph_router import GraphRouter, InvestigationState, GraphExecutor
+
+from agents.attack_graph.graph_router import (
+    GraphExecutor,
+    GraphRouter,
+)
 from models.attack_graph import AttackGraph, AttackNode
+
 
 class TestAttackGraphRouter(unittest.TestCase):
     def setUp(self):
@@ -8,15 +13,29 @@ class TestAttackGraphRouter(unittest.TestCase):
             name="test_graph",
             start="node_1",
             nodes={
-                "node_1": AttackNode(mitre_tactic="A", mitre_technique="B", evidence_required="C", tool="T", confidence_weight=0.5, next="node_2"),
-                "node_2": AttackNode(mitre_tactic="A", mitre_technique="B", evidence_required="C", tool="T", confidence_weight=0.5, next=None)
-            }
+                "node_1": AttackNode(
+                    mitre_tactic="A",
+                    mitre_technique="B",
+                    evidence_required="C",
+                    tool="T",
+                    confidence_weight=0.5,
+                    next="node_2",
+                ),
+                "node_2": AttackNode(
+                    mitre_tactic="A",
+                    mitre_technique="B",
+                    evidence_required="C",
+                    tool="T",
+                    confidence_weight=0.5,
+                    next=None,
+                ),
+            },
         )
 
     def test_yes_transitions_and_terminal_node(self):
         router = GraphRouter(self.mock_graph)
         executor = GraphExecutor(router, decision_provider=lambda n: "YES")
-        
+
         # Starts at node_1
         self.assertEqual(router.state.current_node, "node_1")
         self.assertFalse(router.state.completed)
@@ -42,7 +61,7 @@ class TestAttackGraphRouter(unittest.TestCase):
     def test_no_transitions_halt_execution(self):
         router = GraphRouter(self.mock_graph)
         executor = GraphExecutor(router, decision_provider=lambda n: "NO")
-        
+
         # Step 1: node_1 -> NO -> Halt
         next_node = executor.step()
         self.assertIsNone(next_node)
@@ -56,17 +75,18 @@ class TestAttackGraphRouter(unittest.TestCase):
         router = GraphRouter(self.mock_graph)
         # Manually complete the state to test exception
         router.state.completed = True
-        
+
         with self.assertRaisesRegex(ValueError, "Cannot process decision"):
             router.process_decision("YES")
 
     def test_run_to_completion(self):
         router = GraphRouter(self.mock_graph)
         executor = GraphExecutor(router, decision_provider=lambda n: "YES")
-        
+
         executor.run_to_completion()
         self.assertTrue(router.state.completed)
         self.assertEqual(router.state.visited_nodes, ["node_1", "node_2"])
+
 
 if __name__ == "__main__":
     unittest.main()
