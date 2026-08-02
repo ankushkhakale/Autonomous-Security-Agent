@@ -1,6 +1,10 @@
 from fastapi import FastAPI
 import logging
 import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from services.llm import check_health
 
 # Configure structured logging
 logging.basicConfig(
@@ -12,7 +16,13 @@ logger = logging.getLogger("api")
 
 app = FastAPI(title="SENTINEL API")
 
+from api.routers import investigate
+app.include_router(investigate.router)
+
 @app.get("/healthz")
 async def healthz():
     logger.info("Health check endpoint called")
-    return {"status": "ok"}
+    ollama_ok = await check_health()
+    if not ollama_ok:
+        return {"status": "degraded", "ollama": "unhealthy"}
+    return {"status": "ok", "ollama": "healthy"}

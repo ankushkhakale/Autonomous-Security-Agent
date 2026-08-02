@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 COPY mcp_server/pyproject.toml ./
 
 # Install dependencies
-RUN pip install --no-cache-dir fastapi uvicorn pydantic
+RUN pip install --no-cache-dir fastapi uvicorn pydantic mcp "elasticsearch[async]<9.0.0" sse-starlette httpx starlette aiohttp
 
 # Copy the MCP Server code and shared libraries
 COPY mcp_server/ ./mcp_server/

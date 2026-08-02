@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 COPY api/pyproject.toml ./
 
 # Install dependencies (using pip for simplicity)
-RUN pip install --no-cache-dir fastapi uvicorn pydantic
+RUN pip install --no-cache-dir fastapi uvicorn pydantic httpx
 
 # Copy the API code and shared libraries
 COPY api/ ./api/

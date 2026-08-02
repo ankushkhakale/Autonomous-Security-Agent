@@ -7,4 +7,10 @@ dependencies = [
     "fastapi",
     "uvicorn",
     "pydantic",
+    "mcp",
+    "elasticsearch<9.0.0",
+    "sse-starlette",
+    "starlette",
+    "httpx",
+    "aiohttp",
 ]
