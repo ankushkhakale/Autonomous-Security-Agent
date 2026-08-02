@@ -1,4 +1,26 @@
+# Environment and Secrets
 .env
-.env.example
+.env.*
+*.pem
+*.key
+credentials.json
+service-account.json
+
+# Python
 __pycache__/
 *.pyc
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build and Node
+node_modules/
+dist/
+build/
+*.egg-info/

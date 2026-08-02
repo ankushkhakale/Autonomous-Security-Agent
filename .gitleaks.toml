@@ -1,0 +1,9 @@
+# Gitleaks config to enforce secret scanning locally and in CI
+title = "gitleaks config"
+
+[allowlist]
+description = "Global allowlist"
+paths = [
+    '''\.gitleaks\.toml''',
+    '''\.github/workflows/.*''',
+]
