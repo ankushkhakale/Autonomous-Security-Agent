@@ -1,8 +1,12 @@
+"""
+Root Agent — orchestrates the full investigation lifecycle.
+Accepts an optional `scenario` hint to select the appropriate attack graph.
+Falls back to auto-detection if no hint is provided.
+"""
 import logging
 import os
 from datetime import datetime, timezone
-
-from google.antigravity import Agent, LocalAgentConfig, ToolContext
+from typing import Optional
 
 from agents.attack_graph.parser import load_attack_graph
 from agents.enrichment.agent import EnrichmentAgent
@@ -13,108 +17,135 @@ from models.session import InvestigationSession, InvestigationStatus, SessionRep
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GRAPH_PATH = os.path.join(
-    os.path.dirname(__file__),
-    "attack_graph",
-    "graphs",
-    "brute_force_lateral_movement.yaml",
-)
+GRAPHS_DIR = os.path.join(os.path.dirname(__file__), "attack_graph", "graphs")
 
+# Map scenario IDs → YAML graph files
+SCENARIO_GRAPH_MAP = {
+    "brute_force":          "brute_force_lateral_movement.yaml",
+    "brute_force_lateral_movement": "brute_force_lateral_movement.yaml",
+    "insider":              "insider_exfiltration.yaml",
+    "insider_exfiltration": "insider_exfiltration.yaml",
+    "phishing":             "phishing_to_malware.yaml",
+    "phishing_to_malware":  "phishing_to_malware.yaml",
+}
+
+DEFAULT_GRAPH = "brute_force_lateral_movement.yaml"
+
+
+def _resolve_graph_path(scenario: Optional[str]) -> str:
+    """Resolve scenario hint → absolute YAML path, fall back to default."""
+    if scenario and scenario in SCENARIO_GRAPH_MAP:
+        filename = SCENARIO_GRAPH_MAP[scenario]
+        logger.info(f"Using graph for scenario '{scenario}': {filename}")
+    else:
+        if scenario:
+            logger.warning(f"Unknown scenario '{scenario}', using default graph.")
+        filename = DEFAULT_GRAPH
+    return os.path.join(GRAPHS_DIR, filename)
 
 
 class RootAgent:
     """
-    Google ADK Root Agent that orchestrates the overall investigation session.
-    It orchestrates two independent ADK sub-agents: InvestigationAgent and
-    EnrichmentAgent.
+    Orchestrates the full investigation session.
+    Accepts an optional scenario hint to select the appropriate attack graph.
     """
 
-    async def run_investigation(self, query: str, session: InvestigationSession | None = None) -> InvestigationSession:
+    def __init__(self, scenario: Optional[str] = None):
+        self.scenario = scenario
+
+    async def run_investigation(
+        self, query: str, session: Optional[InvestigationSession] = None
+    ) -> InvestigationSession:
         """
-        Public interface called by the API. Manages session lifecycle and
-        invokes the ADK Agent to orchestrate the investigation.
+        Public interface called by the API.
+        Manages session lifecycle, runs investigation + enrichment + reporting.
         """
         if session is None:
             session = InvestigationSession(query=query)
-        
+
         session.status = InvestigationStatus.RUNNING
+        logger.info(
+            f"Root Agent — session {session.session_id} | scenario: {self.scenario} | query: {query}"
+        )
+
+        metrics_out = None
+        evidence_graph_out = None
+        error_out = None
 
         try:
+            # ── Phase 1: Graph Walk (Investigation) ────────────────────────────
+            graph_path = _resolve_graph_path(self.scenario)
+            attack_graph = load_attack_graph(graph_path)
+
+            inv_agent = InvestigationAgent()
+            controller = InvestigationController(
+                graph=attack_graph,
+                agent=inv_agent,
+                session_id=session.session_id,
+            )
+            # Expose evidence graph immediately so polling works during run
+            session.evidence_graph = controller.evidence_graph
+
+            metrics_out, evidence_graph_out = await controller.run()
+            session.evidence_graph = evidence_graph_out  # update with final state
+
             logger.info(
-                f"ADK Root Agent session {session.session_id} received query: {query}"
+                f"Session {session.session_id} — investigation complete. "
+                f"Stop reason: {metrics_out.stop_reason}. "
+                f"Confidence: {metrics_out.confidence_score:.2f}. "
+                f"Nodes visited: {metrics_out.visited_nodes}"
             )
 
-            metrics_out = None
-            evidence_graph_out = None
-            error_out = None
-
-            async def investigate_workflow(query: str) -> str:
-                """
-                Executes a deterministic security investigation against the provided query/alert.
-                
-                Args:
-                    query: The user query or alert details to investigate.
-                """
-                nonlocal metrics_out, evidence_graph_out, error_out
-                try:
-                    graph = load_attack_graph(DEFAULT_GRAPH_PATH)
-                    inv_agent = InvestigationAgent()
-                    controller = InvestigationController(graph, inv_agent, session_id=session.session_id)
-                    session.evidence_graph = controller.evidence_graph
-
-                    # Execute deterministic graph walk
-                    metrics_out, evidence_graph_out = await controller.run()
-
-                    return (
-                        f"Investigation finished. Stop reason: "
-                        f"{metrics_out.stop_reason.value if metrics_out.stop_reason else 'None'}. "
-                        f"Confidence score: {metrics_out.confidence_score}. "
-                        f"Visited nodes: {metrics_out.visited_nodes}. "
-                        f"Successful decisions: {metrics_out.successful_decisions}. "
-                        f"Unknown decisions: {metrics_out.unknown_decisions}."
-                    )
-                except Exception as e:
-                    logger.error(f"Investigation failed during tool execution: {e}")
-                    error_out = str(e)
-                    return f"Investigation failed with error: {str(e)}"
-
-            async def enrich_context(context_query: str) -> str:
-                """
-                Retrieves supporting context and historical metadata for an investigation.
-                
-                Args:
-                    context_query: The context or entity to enrich.
-                """
+            # ── Phase 2: Enrichment (optional — only if below threshold) ───────
+            if metrics_out.confidence_score < 0.75 or metrics_out.unknown_decisions > 0:
+                logger.info(
+                    f"Session {session.session_id} — running enrichment. "
+                    f"Confidence: {metrics_out.confidence_score:.2f}, "
+                    f"Unknowns: {metrics_out.unknown_decisions}"
+                )
                 try:
                     enrichment_agent = EnrichmentAgent()
-                    return await enrichment_agent.enrich(context_query)
+                    await enrichment_agent.enrich(query)
                 except Exception as e:
-                    logger.error(f"Enrichment failed during tool execution: {e}")
-                    return f"Enrichment failed with error: {str(e)}"
+                    logger.warning(f"Enrichment failed (non-fatal): {e}")
 
-            # Bypass ADK and directly orchestrate the workflows
-            await investigate_workflow(query)
-            
-            if metrics_out and (metrics_out.confidence_score < 0.75 or metrics_out.unknown_decisions > 0):
-                logger.info(f"Session {session.session_id} requires enrichment. Confidence: {metrics_out.confidence_score}, Unknowns: {metrics_out.unknown_decisions}")
-                await enrich_context(query)
+            # ── Phase 3: Reporting (T5.1 + T5.2 + T5.3) ──────────────────────
+            session.metrics = metrics_out
 
-            if error_out:
-                session.status = InvestigationStatus.FAILED
-            else:
-                session.metrics = metrics_out
-                session.evidence_graph = evidence_graph_out
-                
-                # Generate reports
-                reporting_agent = ReportingAgent()
-                soc, exec = await reporting_agent.generate_reports(evidence_graph_out, query)
-                session.reports = SessionReports(soc_report=soc, executive_summary=exec)
-                
-                session.status = InvestigationStatus.COMPLETED
+            reporting_agent = ReportingAgent()
+            soc, exec_summary = await reporting_agent.generate_reports(
+                evidence_graph_out, query
+            )
+            session.reports = SessionReports(
+                soc_report=soc,
+                executive_summary=exec_summary,
+            )
+
+            session.status = InvestigationStatus.COMPLETED
+            logger.info(f"Session {session.session_id} — COMPLETED.")
 
         except Exception as e:
-            logger.error(f"Session {session.session_id} failed abruptly: {e}")
+            logger.error(
+                f"Session {session.session_id} — FAILED with exception: {e}",
+                exc_info=True,
+            )
+            error_out = str(e)
             session.status = InvestigationStatus.FAILED
+
+            # Still try to generate a partial report from whatever evidence we have
+            if evidence_graph_out and evidence_graph_out.nodes:
+                try:
+                    session.evidence_graph = evidence_graph_out
+                    reporting_agent = ReportingAgent()
+                    soc, exec_summary = await reporting_agent.generate_reports(
+                        evidence_graph_out, query
+                    )
+                    session.reports = SessionReports(
+                        soc_report=soc,
+                        executive_summary=exec_summary,
+                    )
+                except Exception as re:
+                    logger.warning(f"Partial report generation also failed: {re}")
 
         finally:
             session.completed_at = datetime.now(timezone.utc)
