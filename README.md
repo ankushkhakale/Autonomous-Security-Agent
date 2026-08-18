@@ -81,10 +81,6 @@ docker compose up -d --build
 ### 2. Access the Console
 Open **http://localhost:8081** in your browser.
 
-### 3. Run a Demonstration
-- **One-Click Demo ("Judge Mode"):** Click **`⚡ Judge Mode`** in the top nav to randomly inject an attack scenario and launch an immediate AI investigation.
-- **Manual Demo:** Click **"🧪 Inject Scenario"** $\rightarrow$ select an attack path $\rightarrow$ click **"▶ Investigate"**.
-
 ---
 
 ## 📡 Core API Endpoints
