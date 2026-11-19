@@ -13,7 +13,7 @@
 
 ---
 
-**SENTINEL** is an autonomous, privacy-focused SOC threat investigation engine. Powered by Google's on-device **Gemma 3** AI model and the **Model Context Protocol (MCP)**, SENTINEL automatically triages alerts, queries SIEM log telemetry, evaluates evidence against MITRE ATT&CK graphs, and generates comprehensive SOC incident reports and executive briefings—100% locally.
+**SENTINEL** is an autonomous, privacy-focused SOC threat investigation engine. Powered by Google's on-device **Gemma 3** AI model and the **Model Context Protocol (MCP)**, SENTINEL automatically triages alerts, queries SIEM log telemetry, evaluates evidence against MITRE ATT&CK graphs, and generates comprehensive SOC incident reports and executive briefings - 100% locally.
 
 ---
 
