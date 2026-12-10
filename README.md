@@ -13,7 +13,7 @@
 
 ---
 
-**SENTINEL** is an autonomous, privacy-focused SOC threat investigation engine. Powered by Google's on-device **Gemma 3** AI model and the **Model Context Protocol (MCP)**, SENTINEL automatically triages alerts, queries SIEM log telemetry, evaluates evidence against MITRE ATT&CK graphs, and generates comprehensive SOC incident reports and executive briefings - 100% locally.
+**SENTINEL** is a local security investigation tool. It uses **Gemma 3** through Ollama to analyze Elasticsearch logs, follow MITRE ATT&CK investigation graphs, and produce technical and executive reports. The services run locally in Docker Compose.
 
 ---
 
@@ -35,12 +35,11 @@
 
 ## ✨ Key Features
 
-- **100% Local & Private AI:** Powered by **Gemma 3 (4B)** via Ollama. Zero data exfiltration—security logs remain strictly on-device.
-- **Autonomous Multi-Agent Architecture:** Google Antigravity-based Root, Investigation, Enrichment, and Reporting Agents orchestrating graph-driven investigations.
-- **Model Context Protocol (MCP):** Standardized MCP server exposing secure `search_logs` tools to AI agents for SIEM telemetry retrieval.
-- **MITRE ATT&CK Graph Engine:** YAML-driven attack graph execution (`Brute Force`, `Insider Exfiltration`, `Phishing to Malware`).
-- **Automated Dual Reporting:** Generates detailed technical SOC reports with inline `[T-code]` MITRE tags and concise 2-3 sentence executive summaries.
-- **Red Team Simulator & "Judge Mode":** Integrated attack injector featuring a one-click random scenario trigger (`POST /redteam/inject`).
+- **Local AI:** Uses Gemma 3 (4B) served by Ollama.
+- **Guided investigations:** Root, investigation, enrichment, and reporting agents work through YAML-defined MITRE ATT&CK graphs.
+- **Log search:** An MCP server provides tools for querying Elasticsearch telemetry.
+- **Incident reports:** Produces technical SOC findings and an executive summary.
+- **Scenario simulator:** Injects brute-force, insider, or phishing test logs; it can also choose a random scenario.
 
 ---
 
@@ -52,46 +51,54 @@ flowchart TB
     API --> Root[Root Agent]
     Root --> Inv[Investigation Agent]
     Root --> Rep[Reporting Agent]
-    Inv -->|REST /tools/search_logs| MCP[MCP Server :8100]
+    Inv -->|Search logs| MCP[MCP Server :8100]
     MCP --> ES[(Elasticsearch :9200)]
-    Inv -->|Local Inference| LLM[Ollama Gemma 3:4b]
-    RedTeam[Red Team Agent :8200] -->|Inject Scenarios| ES
+    Inv -->|Inference| LLM[Ollama Gemma 3:4b]
+    RedTeam[Red Team Agent :8200] -->|Test logs| ES
 ```
 
-| Service | Port | Description |
-|---|---|---|
-| **Frontend Console** | `8081` | Nginx SPA Dashboard |
-| **API Orchestrator** | `8000` | FastAPI Backend & AGY Root Agent |
-| **MCP Server** | `8100` | Model Context Protocol Server |
-| **Red Team Agent** | `8200` | Attack Simulation & Scenario Injector |
-| **Ollama** | `11434` | On-device Gemma 3 (4B) LLM Server |
-| **Elasticsearch** | `9200` | SIEM Log Telemetry Database |
+| Service | Port | Purpose |
+|---|---:|---|
+| Frontend | `8081` | Web dashboard |
+| API | `8000` | Starts investigations and serves results |
+| MCP server | `8100` | Searches Elasticsearch logs for the agents |
+| Red team agent | `8200` | Injects test scenarios |
+| LiteLLM | `4000` | Model proxy |
+| Ollama | `11434` | Runs Gemma 3 (internal to Docker) |
+| Elasticsearch | `9200` | Stores log telemetry (internal to Docker) |
 
 ---
 
 ## 🚀 Quickstart & Deployment
 
-### 1. Clone & Start
+### 1. Start the services
+
+Run these commands from the repository root. Docker Compose expects a `.env` file; the defaults work with an empty file.
+
 ```bash
 git clone https://github.com/ankushkhakale/Autonomous-Security-Agent.git
-cd Autonomous-Security-Agent/sentinel
+cd Autonomous-Security-Agent
+touch .env
 docker compose up -d --build
 ```
 
-### 2. Access the Console
-Open **http://localhost:8081** in your browser.
+The first start downloads the Gemma model and may take a while. Once the services are ready, open **http://localhost:8081**.
+
+To stop the services without deleting saved data, run `docker compose down`.
 
 ---
 
 ## 📡 Core API Endpoints
 
-- `POST /investigate` — Start a new AI threat investigation.
-- `GET /session/{id}` — Fetch session state, metrics, and evidence graph.
-- `GET /session/{id}/report` — Retrieve technical SOC report and executive summary.
-- `GET /session/{id}/timeline` — Fetch chronological evidence timeline.
-- `GET /session/{id}/suggestions` — Get AI-generated hardening recommendations.
-- `POST /redteam/inject` — Randomly inject an attack scenario (Judge Mode).
-- `POST /trigger/{scenario}` — Inject a specific attack scenario (`brute_force`, `insider`, `phishing`).
+- `POST http://localhost:8000/investigate` — Start an investigation.
+- `GET http://localhost:8000/session/{id}` — Get session status and metrics.
+- `GET http://localhost:8000/session/{id}/graph` — Get investigation evidence.
+- `GET http://localhost:8000/session/{id}/report` — Get the SOC report and executive summary.
+- `GET http://localhost:8000/session/{id}/timeline` — Get the evidence timeline.
+- `GET http://localhost:8000/session/{id}/suggestions` — Get prevention suggestions.
+- `GET http://localhost:8000/logs` — Get recent logs.
+- `POST http://localhost:8200/redteam/inject` — Inject a random test scenario.
+- `POST http://localhost:8200/trigger/{scenario}` — Inject `brute_force`, `insider`, or `phishing`.
 
 ---
 
